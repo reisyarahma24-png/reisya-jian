@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SMK Santana 2 Cibatu</title>
+    <style>
+        /* === RESET & VARIABEL === */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            scroll-behavior: smooth;
+        }
+        :root {
+            --primary-color: #1E3A8A; /* Biru Tua Sekolah */
+            --secondary-color: #F59E0B; /* Aksen Kuning/Emas */
+            --bg-light: #F3F4F6;
+            --text-dark: #1F2937;
+            --text-light: #FFFFFF;
+        }
+
+        /* === NAVBAR === */
+        nav {
+            background-color: var(--primary-color);
+            color: var(--text-light);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 5%;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .logo-container img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: white;
+            padding: 2px;
+        }
+        .logo-container h1 {
+            font-size: 1.2rem;
+        }
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+        }
+        nav ul li a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+        nav ul li a:hover {
+            color: var(--secondary-color);
+        }
+
+        /* === HERO SECTION === */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(30, 58, 138, 0.8), rgba(30, 58, 138, 0.8)), url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1000&q=80') center/cover;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: var(--text-light);
+            padding: 0 20px;
+            margin-top: 60px;
+        }
+        .hero h2 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+        }
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            max-width: 600px;
+        }
+        .btn {
+            background-color: var(--secondary-color);
+            color: var(--text-dark);
+            padding: 10px 25px;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 5px;
+            transition: 0.3s;
+        }
+        .btn:hover {
+            background-color: #D97706;
+            color: white;
+        }
+
+        /* === SECTION UMUM === */
+        section {
+            padding: 80px 5%;
+        }
+        .section-title {
+            text-align: center;
+            font-size: 2.2rem;
+            color: var(--primary-color);
+            margin-bottom: 40px;
+            position: relative;
+        }
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background-color: var(--secondary-color);
+            margin: 10px auto 0;
+            border-radius: 2px;
+        }
+
+        /* === PROFIL === */
+        #profil {
+            background-color: var(--bg-light);
+            text-align: center;
+            color: var(--text-dark);
+        }
+        .profil-content {
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.8;
+            font-size: 1.1rem;
+        }
+
+        /* === JURUSAN === */
+        .jurusan-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        .card {
+            background: white;
+            padding: 30px 20px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+            border-bottom: 4px solid var(--primary-color);
+        }
+        .card:hover {
+            transform: translateY(-10px);
+            border-bottom: 4px solid var(--secondary-color);
+        }
+        .card h3 {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+
+        /* === GALERI === */
+        #galeri {
+            background-color: var(--bg-light);
+        }
+        .galeri-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 15px;
+        }
+        .galeri-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 8px;
+            height: 250px;
+        }
+        .galeri-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        .galeri-item:hover img {
+            transform: scale(1.1);
+        }
+        .galeri-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(30, 58, 138, 0.8);
+            color: white;
+            padding: 10px;
+            text-align: center;
+            transform: translateY(100%);
+            transition: transform 0.3s;
+        }
+        .galeri-item:hover .galeri-caption {
+            transform: translateY(0);
+        }
+
+        /* === KONTAK === */
+        .kontak-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            justify-content: center;
+        }
+        .info-kontak {
+            flex: 1;
+            min-width: 300px;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        .info-kontak p {
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+        .info-kontak strong {
+            color: var(--primary-color);
+        }
+        .sosmed {
+            margin-top: 20px;
+        }
+        .sosmed a {
+            display: inline-block;
+            background: var(--primary-color);
+            color: white;
+            padding: 8px 15px;
+            text-decoration: none;
+            border-radius: 5px;
+            margin-right: 10px;
+            transition: 0.3s;
+        }
+        .sosmed a:hover {
+            background: var(--secondary-color);
+        }
+
+        /* === FOOTER === */
+        footer {
+            background-color: var(--text-dark);
+            color: var(--text-light);
+            text-align: center;
+            padding: 20px;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Navbar */
+        @media (max-width: 768px) {
+            nav ul {
+                display: none; /* Sembunyikan menu di HP untuk kesederhanaan template */
+            }
+            .hero h2 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo-container">
+            <img src="logo-sekolah.jpeg" alt="Logo SMK Santana 2">
+            <h1>SMK Santana 2 Cibatu</h1>
+        </div>
+        <ul>
+            <li><a href="#beranda">Beranda</a></li>
+            <li><a href="#profil">Profil</a></li>
+            <li><a href="#jurusan">Jurusan</a></li>
+            <li><a href="#galeri">Galeri</a></li>
+            <li><a href="#kontak">Kontak</a></li>
+        </ul>
+    </nav>
+
+    <section id="beranda" class="hero">
+        <h2>Selamat Datang di SMK Santana 2 Cibatu</h2>
+        <p>Mencetak generasi bangsa yang terampil, berkarakter, dan siap bersaing di dunia industri dan usaha.</p>
+        <a href="#profil" class="btn">Pelajari Lebih Lanjut</a>
+    </section>
+
+    <section id="profil">
+        <h2 class="section-title">Profil Sekolah</h2>
+        <div class="profil-content">
+            <p><strong>SMK Santana 2 Cibatu</strong> adalah lembaga pendidikan kejuruan yang berdedikasi untuk memberikan pendidikan berkualitas tinggi. Kami fokus pada pengembangan keterampilan praktis siswa agar selaras dengan kebutuhan dunia usaha dan dunia industri (DUDI).</p>
+            <br>
+            <p><strong>Visi:</strong> Menjadi sekolah kejuruan unggulan yang menghasilkan lulusan kompeten, berakhlak mulia, dan berjiwa wirausaha.</p>
+            <p><strong>Misi:</strong> Menyelenggarakan pembelajaran berbasis kompetensi, meningkatkan kualitas tenaga pendidik, serta menjalin kerja sama yang kuat dengan industri.</p>
+        </div>
+    </section>
+
+    <section id="jurusan">
+        <h2 class="section-title">Program Keahlian</h2>
+        <div class="jurusan-container">
+            <div class="card">
+                <h3>🖥️ Teknik Komputer & Jaringan</h3>
+                <p>Mempelajari tentang perakitan komputer, instalasi jaringan LAN/WAN, serta administrasi server.</p>
+            </div>
+            
+            <div class="card">
+                <h3>📊 Akuntansi & Keuangan</h3>
+                <p>Fokus pada pencatatan transaksi keuangan, laporan akuntansi, dan pengelolaan administrasi perkantoran.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="galeri">
+        <h2 class="section-title">Galeri Kegiatan</h2>
+        <div class="galeri-container">
+            <div class="galeri-item">
+                <img src="kegiatan-1.jpg" alt="Praktik Siswa">
+                <div class="galeri-caption">Praktikum Laboratorium</div>
+            </div>
+            <div class="galeri-item">
+                <img src="kegiatan-2.jpg" alt="Kegiatan Belajar">
+                <div class="galeri-caption">Kegiatan Belajar Mengajar</div>
+            </div>
+            <div class="galeri-item">
+                <img src="kegiatan-3.jpg" alt="Ekstrakurikuler">
+                <div class="galeri-caption">Kegiatan Ekstrakurikuler</div>
+            </div>
+        </div>
+    </section>
+
+    <section id="kontak">
+        <h2 class="section-title">Hubungi Kami</h2>
+        <div class="kontak-container">
+            <div class="info-kontak">
+                <p><strong>📍 Alamat:</strong> Jl. Siliwangi No.92, Keresek,Kecamatan Cibatu, Kabupaten Garut, Jawa Barat</p>
+                <p><strong>📞 Telepon:</strong> (0262) 089530089652</p>
+                <p><strong>✉️ Email:</strong> info@smksantana2cibatu.sch.id</p>
+                
+                <div class="sosmed">
+                    <p><strong>Media Sosial Kami:</strong></p>
+                    <a href="#" target="_blank">Facebook</a>
+                    <a href="#" target="_blank">Instagram</a>
+                    <a href="#" target="_blank">YouTube</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 SMK Santana 2 Cibatu. Hak Cipta Dilindungi.</p>
+    </footer>
+
+</body>
+</html>
